@@ -3,28 +3,30 @@ from pathlib import Path
 from support_funcs import read_int_list_from_file
 
 
-def three_most_common_ids(elements: list[int]) -> list[int]:
+def three_common_ids(elements: list[int], most_common: bool) -> list[int]:
     seen_count = {}
     for el in elements:
         seen_count[el] = seen_count.get(el, 0) + 1
 
-    by_count = sorted(seen_count.items(), key=lambda x: x[1], reverse=True)
+    by_count = sorted(seen_count.items(), key=lambda x: x[1], reverse=most_common)
     return sorted([x[0] for x in by_count[:3]])
+
+
+def three_most_common_ids(elements: list[int]) -> list[int]:
+    return three_common_ids(elements, True)
 
 
 def three_least_common_ids(elements: list[int]) -> list[int]:
-    seen_count = {}
-    for el in elements:
-        seen_count[el] = seen_count.get(el, 0) + 1
-
-    by_count = sorted(seen_count.items(), key=lambda x: x[1], reverse=False)
-    return sorted([x[0] for x in by_count[:3]])
+    return three_common_ids(elements, False)
 
 
 def main():
     puzzle_input = read_int_list_from_file(Path("input.txt"))
     mc_ids = three_most_common_ids(puzzle_input)
     lc_ids = three_least_common_ids(puzzle_input)
+
+    print("Number of ids:")
+    print(len(puzzle_input))
 
     print("Most common IDs, first * second * third")
     print(mc_ids[0] * mc_ids[1] * mc_ids[2])
