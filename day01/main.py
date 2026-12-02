@@ -1,8 +1,6 @@
 from pathlib import Path
 
-
-def read_int_list(file: Path) -> list[int]:
-    return [int(x) for x in Path(file).read_text().split("\n") if x.strip() != ""]
+from support_funcs import read_int_list_from_file
 
 
 def three_most_common_ids(elements: list[int]) -> list[int]:
@@ -24,7 +22,7 @@ def three_least_common_ids(elements: list[int]) -> list[int]:
 
 
 def main():
-    puzzle_input = read_int_list(Path("input.txt"))
+    puzzle_input = read_int_list_from_file(Path("input.txt"))
     mc_ids = three_most_common_ids(puzzle_input)
     lc_ids = three_least_common_ids(puzzle_input)
 

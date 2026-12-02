@@ -1,4 +1,4 @@
-from main import read_int_list
+from support_funcs import read_int_list_from_file
 from tests.utils import path_of_test_file
 
 
@@ -11,5 +11,5 @@ class TestReadIntListFromFile:
             0,
             -55,
         ]
-        actual = read_int_list(path_of_test_file("test_int_list.txt"))
+        actual = read_int_list_from_file(path_of_test_file("test_int_list.txt"))
         assert actual == expected
