@@ -1,6 +1,7 @@
 import pytest
 
 from main import execute_program
+from main import optimize_program
 
 
 class TestMoveRobot:
@@ -9,7 +10,6 @@ class TestMoveRobot:
         program = ""
         travelled = execute_program(program)
         assert travelled == 0
-
 
     @pytest.mark.parametrize("testcase", [
         ("r", 6),
@@ -23,7 +23,6 @@ class TestMoveRobot:
         program, expected = testcase
         travelled = execute_program(program)
         assert travelled == expected
-
 
     @pytest.mark.parametrize("testcase", [
         ("ob", 4),
@@ -43,3 +42,14 @@ class TestMoveRobot:
         program, expected = testcase
         travelled = execute_program(program)
         assert travelled == expected
+
+
+class TestOptimizeProgram:
+
+    def test_rearrange_program(self):
+        program = "vrvbvg"
+        rearranged = "rvvvbg"
+        new_distance = 33
+        actual_rearranged = optimize_program(program)
+        assert actual_rearranged == rearranged
+        assert execute_program(actual_rearranged) == new_distance
