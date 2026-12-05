@@ -43,7 +43,6 @@ class TestDetectSquare:
         assert sq.count_squares_from_position(0, 0) == 0
         assert sq.count_squares_from_position(1, 1) == 1
 
-
     def test_detect_all_squares_3by3(self):
         sq = Board(3, 3)
         sq.set(1, 1)
@@ -61,7 +60,7 @@ class TestSampleInput:
         "square03.txt",
     ])
     def test_one_square(self, file):
-        file = Path(__file__).parent / file
+        file = Path(__file__).parent / "sample_input" / file
         b = BoardLoader.load_board(file)
         assert b.count_squares() == 1
 
@@ -72,7 +71,7 @@ class TestSampleInput:
         "square_24.txt",
     ])
     def test_two_squares(self, file):
-        file = Path(__file__).parent / file
+        file = Path(__file__).parent / "sample_input" / file
         b = BoardLoader.load_board(file)
         assert b.count_squares() == 2
 
@@ -80,7 +79,7 @@ class TestSampleInput:
         "square_50.txt",
     ])
     def test_five_squares(self, file):
-        file = Path(__file__).parent / file
+        file = Path(__file__).parent / "sample_input" / file
         b = BoardLoader.load_board(file)
         assert b.count_squares() == 5
 
@@ -88,7 +87,6 @@ class TestSampleInput:
         "square_300.txt",
     ])
     def test_thirty_squares(self, file):
-        file = Path(__file__).parent / file
+        file = Path(__file__).parent / "sample_input" / file
         b = BoardLoader.load_board(file)
         assert b.count_squares() == 30
-
