@@ -7,6 +7,7 @@ members = [
     "aoc2026",
     "day01",
     "day02",
+    "day03",
 ]
 
 [[package]]
@@ -326,6 +327,29 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-html", specifier = ">=4.2.0" },
     { name = "ty", specifier = ">=1.0.0" },
+]
+
+[[package]]
+name = "day03"
+version = "0.1.0"
+source = { virtual = "day03" }
+
+[package.dev-dependencies]
+dev = [
+    { name = "just" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "pytest-html" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "just", specifier = ">=0.8.165" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "pytest-html", specifier = ">=4.2.0" },
 ]
 
 [[package]]
