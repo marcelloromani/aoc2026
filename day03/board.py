@@ -1,3 +1,6 @@
+from geometry import EdgeList, Edge
+
+
 class Board:
 
     def __init__(self, rows, cols):
@@ -64,14 +67,12 @@ class Board:
 
         return square_count
 
-
     def count_squares(self) -> int:
         count = 0
         for r in range(self.rows):
             for c in range(self.cols):
                 count += self.count_squares_from_position(r, c)
         return count
-
 
     def print(self):
         for r in range(self.rows):
@@ -82,3 +83,37 @@ class Board:
                 else:
                     row += "."
             print(row)
+
+    def edges(self) -> EdgeList:
+        el = EdgeList()
+        for r in range(self.rows):
+            for c in range(self.cols):
+
+                if self.is_filled(r, c):
+                    for c1 in range(c + 1, self.cols):
+                        if self.is_filled(r, c1):
+                            el.add(
+                                Edge.from_coords(
+                                    r, c,
+                                    r, c1,
+                                )
+                            )
+                    for r1 in range(r + 1, self.rows):
+                        for c1 in range(self.cols):
+                            if self.is_filled(r1, c1):
+                                el.add(
+                                    Edge.from_coords(
+                                        r, c,
+                                        r1, c1,
+                                    )
+                                )
+        return el
+
+    @staticmethod
+    def from_edgelist(edge_list: EdgeList):
+        rows, cols = edge_list.max_row_col()
+        b = Board(rows, cols)
+        for item in edge_list._edges:
+            b.set(item.a.r, item.a.c)
+            b.set(item.b.r, item.b.c)
+        return b

@@ -1,4 +1,5 @@
-from board import Board
+import math
+from typing import TypeVar
 
 
 class Point:
@@ -20,10 +21,17 @@ class Delta:
         return self.delta_r == other.delta_r and self.delta_c == other.delta_c
 
 
+TEdge = TypeVar("TEdge", bound="Edge")
+
+
 class Edge:
     def __init__(self, a: Point, b: Point):
         self.a = a
         self.b = b
+
+    @staticmethod
+    def from_coords(r0, c0, r1, c1):
+        return Edge(Point(r0, c0), Point(r1, c1))
 
     def __eq__(self, other):
         return self.a == other.a and self.b == other.b
@@ -36,6 +44,17 @@ class Edge:
 
     def inverse(self):
         return Edge(self.b, self.a)
+
+    def slope(self) -> float:
+        delta_x = self.b.c - self.a.c
+        delta_y = self.b.r - self.a.r
+        radians = math.atan2(delta_y, delta_x)
+        degrees = math.degrees(radians)
+        rounded = round(degrees, 2)
+        return rounded
+
+    def is_ninety_degrees_of(self, edge: TEdge) -> bool:
+        return abs(self.slope() - edge.slope()) == 90
 
 
 class EdgeList:
@@ -66,11 +85,3 @@ class EdgeList:
             if item.b.c > max_col:
                 max_col = item.b.c
         return max_row, max_col
-
-    def to_board(self) -> Board:
-        rows, cols = self.max_row_col()
-        b = Board(rows, cols)
-        for item in self._edges:
-            b.set(item.a.r, item.a.c)
-            b.set(item.b.r, item.b.c)
-        return b

@@ -28,3 +28,21 @@ class TestBoard:
         b.set(2, 3)
         assert b.is_filled(2, 3)
         assert not b.is_filled(3, 3)
+
+
+class TestEdgeListBuilder:
+
+    def test_2by2_square(self):
+        b = Board(2, 2)
+        b.fill()
+        el = b.edges()
+        assert el.count() == 4
+
+
+    def test_3b3_triangle(self):
+        b = Board(3, 3)
+        b.set(0, 0)
+        b.set(0, 2)
+        b.set(2, 0)
+        el = b.edges()
+        assert el.count() == 3
