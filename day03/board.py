@@ -71,3 +71,14 @@ class Board:
             for c in range(self.cols):
                 count += self.count_squares_from_position(r, c)
         return count
+
+
+    def print(self):
+        for r in range(self.rows):
+            row = ""
+            for c in range(self.cols):
+                if self._board[r][c]:
+                    row += "#"
+                else:
+                    row += "."
+            print(row)
